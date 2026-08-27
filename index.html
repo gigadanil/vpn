@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Смена региона Apple ID — DjokerDPR | iOS 26</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { cream: '#FDFCF8', savor: '#F3EFE0' },
+                    borderRadius: { '4xl': '2rem' }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .anim { opacity: 0; animation: fadeInUp 1s cubic-bezier(0.16,1,0.3,1) forwards; }
+        .d1 { animation-delay: 100ms; } .d2 { animation-delay: 200ms; }
+        .d3 { animation-delay: 300ms; } .d4 { animation-delay: 400ms; } .d5 { animation-delay: 500ms; }
+
+        .reveal {
+            opacity: 0; filter: blur(8px); transform: translateY(24px);
+            transition: all 1.2s cubic-bezier(0.16,1,0.3,1);
+        }
+        .reveal.active { opacity: 1; filter: blur(0); transform: translateY(0); }
+
+        /* iPhone */
+        .iph {
+            width: 280px; height: 570px;
+            background: linear-gradient(145deg,#2a2a2e,#1c1c1e);
+            border-radius: 44px; padding: 10px; flex-shrink: 0;
+            box-shadow: 0 0 0 1.5px #4a4a4c, inset 0 0 0 1px rgba(255,255,255,0.05),
+                        0 30px 70px -15px rgba(0,0,0,0.6), 0 0 80px rgba(0,122,255,0.06);
+        }
+        .iph-scr {
+            width: 100%; height: 100%; background: #f2f2f7;
+            border-radius: 36px; overflow: hidden; position: relative;
+        }
+        .di {
+            position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+            width: 100px; height: 28px; background: #1c1c1e;
+            border-radius: 20px; z-index: 10;
+        }
+        .di::after {
+            content: ''; position: absolute; top: 50%; right: 14px;
+            transform: translateY(-50%); width: 8px; height: 8px;
+            background: #1a3a2a; border-radius: 50%;
+        }
+        .sb {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 14px 24px 0; height: 50px;
+            font-size: 13px; font-weight: 600; color: #1c1c1e; z-index: 5; position: relative;
+        }
+        .sb-d { color: #fff; }
+        .sc {
+            padding: 0 16px 16px; height: calc(100% - 50px);
+            overflow-y: auto; scrollbar-width: none;
+        }
+        .sc::-webkit-scrollbar { display: none; }
+        .nb { display: flex; align-items: center; justify-content: space-between; padding: 2px 0 8px; }
+        .bb { color: #007aff; font-size: 15px; display: flex; align-items: center; gap: 2px; }
+        .lt { font-size: 34px; font-weight: 800; color: #1c1c1e; padding: 2px 0 12px; letter-spacing: -0.5px; }
+        .sr { background: rgba(118,118,128,0.1); border-radius: 12px; padding: 9px 12px; font-size: 15px; color: #8e8e93; margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
+        .g { background: #fff; border-radius: 14px; margin-bottom: 14px; overflow: hidden; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.04); }
+        .r { display: flex; align-items: center; padding: 11px 16px; gap: 12px; border-bottom: 0.5px solid rgba(0,0,0,0.06); position: relative; }
+        .r:last-child { border-bottom: none; }
+        .ri { width: 30px; height: 30px; border-radius: 7px; display: flex; align-items: center; justify-content:center; font-size: 15px; color: #fff; flex-shrink: 0; }
+        .rt { flex: 1; }
+        .rl { font-size: 16px; color: #1c1c1e; }
+        .rs { font-size: 13px; color: #8e8e93; margin-top: 1px; }
+        .ch { color: #c7c7cc; font-size: 16px; }
+        .bt { color: #007aff; font-size: 15px; }
+        .tg { width: 44px; height: 28px; background: #e9e9eb; border-radius: 14px; position: relative; flex-shrink: 0; }
+        .tg.on { background: #34c759; }
+        .tg::after { content: ''; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; background: #fff; border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,0.2); transition: left 0.3s; }
+        .tg.on::after { left: 18px; }
+        .bbn { background: #007aff; color: #fff; text-align: center; padding: 14px; border-radius: 14px; font-size: 17px; font-weight: 600; margin-top: 8px; }
+        .gbn { background: #34c759; color: #fff; text-align: center; padding: 14px; border-radius: 14px; font-size: 17px; font-weight: 600; margin-top: 8px; }
+        .ab { background: #fff; border-radius: 16px; padding: 22px; text-align: center; margin: 16px; box-shadow: 0 12px 50px rgba(0,0,0,0.18); }
+        .abt { font-size: 18px; font-weight: 700; color: #1c1c1e; margin-bottom: 6px; }
+        .abx { font-size: 13px; color: #3c3c43; opacity: 0.8; line-height: 1.55; margin-bottom: 18px; }
+        .aba { display: flex; border-top: 0.5px solid rgba(0,0,0,0.1); margin: 0 -22px; }
+        .abi { flex: 1; padding: 11px 0; font-size: 17px; text-align: center; }
+        .abc { color: #007aff; border-right: 0.5px solid rgba(0,0,0,0.1); font-weight: 600; }
+        .abk { color: #ff3b30; font-weight: 600; }
+        .ig { background: #fff; border-radius: 14px; margin-bottom: 12px; overflow: hidden; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.04); }
+        .ir { display: flex; align-items: center; padding: 10px 16px; border-bottom: 0.5px solid rgba(0,0,0,0.06); font-size: 16px; color: #1c1c1e; }
+        .ir:last-child { border-bottom: none; }
+        .il { width: 120px; flex-shrink: 0; color: #1c1c1e; }
+        .iv { flex: 1; text-align: right; color: #8e8e93; }
+        .iv.f { color: #1c1c1e; }
+        .hi { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 120px; height: 4px; background: #1c1c1e; border-radius: 2px; opacity: 0.15; z-index: 20; }
+
+        @keyframes pr {
+            0% { transform: translate(0,-50%) scale(0.8); opacity: 0.6; }
+            100% { transform: translate(0,-50%) scale(1.5); opacity: 0; }
+        }
+        .pr { position: absolute; top: 50%; right: 24px; width: 36px; height: 36px; border: 2px solid #007aff; border-radius: 50%; animation: pr 2s infinite; pointer-events: none; }
+        .pr-g { border-color: #34c759; }
+
+        .gc { background: rgba(28,28,30,0.4); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); border-radius: 1.5rem; }
+        .gl { box-shadow: 0 30px 70px -15px rgba(0,0,0,0.5), 0 0 80px rgba(0,122,255,0.08); }
+        html { scroll-behavior: smooth; }
+        @keyframes fl { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+        .fl { animation: fl 6s ease-in-out infinite; }
+
+        .tgb { background: linear-gradient(135deg,#2AABEE,#229ED9); transition: all 0.3s; }
+        .tgb:hover { background: linear-gradient(135deg,#229ED9,#1a8bc4); transform: scale(1.05); box-shadow: 0 8px 30px rgba(42,171,238,0.3); }
+
+        .ios26b { background: linear-gradient(135deg,#ff6b35,#ff2d55,#af52de); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        .toast {
+            position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px);
+            background: rgba(28,28,30,0.92); backdrop-filter: blur(16px); color: #fff;
+            padding: 14px 28px; border-radius: 100px; font-size: 14px; font-weight: 500;
+            z-index: 9999; transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+            border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 8px;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        @media(max-width:768px) {
+            .iph { width: 240px; height: 490px; border-radius: 38px; padding: 8px; }
+            .iph-scr { border-radius: 32px; }
+            .di { width: 86px; height: 24px; top: 8px; }
+            .lt { font-size: 28px; }
+            .r { padding: 9px 12px; gap: 10px; }
+            .rl { font-size: 14px; }
+            .il { width: 90px; font-size: 14px; }
+            .iv { font-size: 14px; }
+        }
+    </style>
+</head>
+<body class="bg-stone-950 text-white">
+
+<div id="toast" class="toast">
+    <span class="iconify" data-icon="mdi:check-circle" data-width="18" style="color:#34c759;"></span>
+    <span id="toast-text"></span>
+</div>
+
+<!-- Nav -->
+<nav class="fixed top-0 left-0 right-0 h-20 z-50 flex items-center px-6 transition-all" style="backdrop-filter:blur(24px);background:rgba(12,10,9,0.8);border-bottom:1px solid rgba(255,255,255,0.05);">
+    <div class="max-w-7xl mx-auto w-full flex items-center justify-between">
+        <a href="#" class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shadow-lg">
+                <span class="iconify text-white" data-icon="mdi:apple" data-width="22"></span>
+            </div>
+            <div><span class="font-semibold text-sm tracking-wide">DJOKERDPR</span><span class="text-stone-500 text-xs block -mt-0.5">APPLE GUIDES</span></div>
+        </a>
+        <div class="hidden lg:flex items-center gap-8 text-sm text-stone-400">
+            <a href="#steps" class="hover:text-white transition-colors">Смена региона</a>
+            <a href="#new-account" class="hover:text-white transition-colors">Новый ID</a>
+            <a href="#important" class="hover:text-white transition-colors">Важно</a>
+            <a href="#apps" class="hover:text-white transition-colors">Приложения</a>
+            <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+        </div>
+        <a href="https://t.me/DjokerDPRProxyService" target="_blank" class="tgb px-5 py-2.5 text-white text-sm font-semibold rounded-full flex items-center gap-2">
+            <span class="iconify" data-icon="mdi:send" data-width="16"></span>
+            <span class="hidden sm:inline">Telegram</span>
+        </a>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="relative min-h-[92vh] flex items-center justify-center overflow-hidden rounded-b-[3rem]">
+    <div class="absolute inset-0">
+        <img src="https://picsum.photos/seed/ios26-dark-apple/1920/1080.jpg" alt="" class="w-full h-full object-cover scale-105 opacity-20">
+        <div class="absolute inset-0 bg-gradient-to-b from-stone-950 via-stone-950/80 to-stone-950"></div>
+        <div class="absolute inset-0" style="background:radial-gradient(ellipse at 30% 20%,rgba(0,122,255,0.1) 0%,transparent 60%),radial-gradient(ellipse at 70% 80%,rgba(175,82,222,0.08) 0%,transparent 50%);"></div>
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-6 pt-20 flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+        <div class="flex-1 text-center lg:text-left">
+            <div class="anim flex items-center gap-3 justify-center lg:justify-start mb-6">
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-[0.3em] text-blue-400 border border-blue-500/20 bg-blue-500/10">
+                    <span class="iconify" data-icon="mdi:shield-check" data-width="14"></span> Гайд 2025
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold tracking-wider ios26b border border-white/10 bg-white/5">iOS 26</span>
+            </div>
+            <h1 class="anim d1 font-serif text-5xl md:text-7xl lg:text-8xl font-normal leading-[0.85] tracking-tighter mb-6">
+                Смена<br><span class="italic text-blue-400">региона</span><br>Apple ID
+            </h1>
+            <p class="anim d2 text-stone-400 text-lg md:text-xl font-light leading-relaxed max-w-lg mx-auto lg:mx-0 mb-10">
+                Подробная пошаговая инструкция со скриншотами с iPhone на iOS 26. Два способа: смена региона и создание нового Apple ID.
+            </p>
+            <div class="anim d3 flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+                <a href="#steps" class="group px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold uppercase tracking-wide rounded-full transition-all hover:scale-105 flex items-center gap-2">
+                    Сменить регион <span class="iconify transition-transform group-hover:translate-x-1" data-icon="mdi:arrow-down" data-width="18"></span>
+                </a>
+                <a href="#new-account" class="group px-8 py-4 border border-white/20 hover:border-white/40 text-white text-sm font-bold uppercase tracking-wide rounded-full transition-all hover:scale-105 flex items-center gap-2">
+                    Новый Apple ID <span class="iconify transition-transform group-hover:translate-x-1" data-icon="mdi:plus" data-width="18"></span>
+                </a>
+            </div>
+            <div class="anim d4 flex flex-wrap items-center gap-4 mt-10 justify-center lg:justify-start text-stone-500 text-xs">
+                <span class="flex items-center gap-1.5"><span class="iconify text-green-500" data-icon="mdi:check-circle" data-width="16"></span> iOS 26</span>
+                <span class="flex items-center gap-1.5"><span class="iconify text-green-500" data-icon="mdi:check-circle" data-width="16"></span> 6 шагов</span>
+                <span class="flex items-center gap-1.5"><span class="iconify text-green-500" data-icon="mdi:check-circle" data-width="16"></span> Без ПК</span>
+                <span class="flex items-center gap-1.5"><span class="iconify text-green-500" data-icon="mdi:check-circle" data-width="16"></span> 2 способа</span>
+            </div>
+        </div>
+        <div class="anim d5 fl">
+            <div class="iph gl">
+                <div class="iph-scr">
+                    <div class="di"></div>
+                    <div class="sb"><span>9:41</span><span class="flex items-center gap-1.5"><span class="iconify" data-icon="mdi:signal-cellular-3" data-width="14"></span><span class="iconify" data-icon="mdi:wifi-strength-4" data-width="14"></span><span class="iconify" data-icon="mdi:battery-80" data-width="20"></span></span></div>
+                    <div class="sc" style="padding-bottom:20px;">
+                        <div class="lt">Настройки</div>
+                        <div class="sr"><span class="iconify" data-icon="mdi:magnify" data-width="16"></span> Поиск</div>
+                        <div class="g" style="position:relative;">
+                            <div class="r" style="background:rgba(0,122,255,0.05);border-radius:14px;">
+                                <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#5ac8fa,#007aff);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="iconify text-white" data-icon="mdi:account" data-width="28"></span></div>
+                                <div class="rt"><div style="font-size:17px;font-weight:600;color:#1c1c1e;">Djoker DPR</div><div style="font-size:13px;color:#8e8e93;">djoker@dpr.com</div></div>
+                                <span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span>
+                            </div>
+                            <div class="pr"></div>
+                        </div>
+                        <div class="g">
+                            <div class="r"><div class="ri" style="background:#ff9500;border-radius:8px;"><span class="iconify" data-icon="mdi:airplane" data-width="16"></span></div><span class="rl">Авиарежим</span><div class="tg"></div></div>
+                            <div class="r"><div class="ri" style="background:#007aff;border-radius:8px;"><span class="iconify" data-icon="mdi:wifi" data-width="16"></span></div><span class="rl">Wi-Fi</span><span class="bt">DjokerNet</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                            <div class="r"><div class="ri" style="background:#007aff;border-radius:8px;"><span class="iconify" data-icon="mdi:bluetooth" data-width="16"></span></div><span class="rl">Bluetooth</span><span class="bt">Вкл.</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                            <div class="r"><div class="ri" style="background:#34c759;border-radius:8px;"><span class="iconify" data-icon="mdi:signal-cellular-3" data-width="16"></span></div><span class="rl">Сотовая связь</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                        </div>
+                        <div class="g">
+                            <div class="r"><div class="ri" style="background:#ff3b30;border-radius:8px;"><span class="iconify" data-icon="mdi:bell" data-width="16"></span></div><span class="rl">Уведомления</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                            <div class="r"><div class="ri" style="background:#af52de;border-radius:8px;"><span class="iconify" data-icon="mdi:focus-field-horizontal" data-width="16"></span></div><span class="rl">Фокусирование</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                        </div>
+                    </div>
+                    <div class="hi"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Two Methods Cards -->
+<section class="py-20 px-6">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-6">
+        <a href="#steps" class="reveal group gc p-8 hover:bg-white/5 transition-all hover:scale-[1.02] cursor-pointer">
+            <div class="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-5 group-hover:bg-blue-500/20 transition-colors"><span class="iconify text-blue-400" data-icon="mdi:earth" data-width="28"></span></div>
+            <h3 class="font-serif text-2xl tracking-tight mb-2">Способ 1</h3>
+            <p class="text-blue-400 font-semibold text-sm mb-3">Смена региона текущего Apple ID</p>
+            <p class="text-stone-500 text-sm leading-relaxed">Меняете страну в существующем аккаунте. Все данные сохраняются. 6 шагов.</p>
+            <div class="flex items-center gap-1 mt-5 text-blue-400 text-sm font-semibold">Перейти <span class="iconify transition-transform group-hover:translate-x-1" data-icon="mdi:arrow-right" data-width="16"></span></div>
+        </a>
+        <a href="#new-account" class="reveal group gc p-8 hover:bg-white/5 transition-all hover:scale-[1.02] cursor-pointer">
+            <div class="w-14 h-14 rounded-2xl bg-green-500/10 flex items-center justify-center mb-5 group-hover:bg-green-500/20 transition-colors"><span class="iconify text-green-400" data-icon="mdi:account-plus" data-width="28"></span></div>
+            <h3 class="font-serif text-2xl tracking-tight mb-2">Способ 2</h3>
+            <p class="text-green-400 font-semibold text-sm mb-3">Создание нового Apple ID</p>
+            <p class="text-stone-500 text-sm leading-relaxed">Регистрируете отдельный аккаунт с нужным регионом. Основной не затрагивается.</p>
+            <div class="flex items-center gap-1 mt-5 text-green-400 text-sm font-semibold">Перейти <span class="iconify transition-transform group-hover:translate-x-1" data-icon="mdi:arrow-right" data-width="16"></span></div>
+        </a>
+    </div>
+</section>
+
+<!-- ==================== СПОСОБ 1: СМЕНА РЕГИОНА ==================== -->
+<section id="steps" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="reveal text-center mb-4">
+            <span class="text-xs font-bold uppercase tracking-[0.3em] text-blue-400 mb-4 block">Способ 1</span>
+            <h2 class="font-serif text-4xl md:text-6xl leading-[0.85] tracking-tighter">Смена региона</h2>
+        </div>
+        <div class="reveal text-center mb-20"><p class="text-stone-400 text-lg font-light max-w-2xl mx-auto">Меняем страну в текущем Apple ID — через Медиа и покупки</p></div>
+
+        <!-- Шаг 1: Настройки → Профиль -->
+        <div class="reveal flex flex-col lg:flex-row items-center gap-12 lg:gap-20 mb-32">
+            <div class="flex-1 order-2 lg:order-1">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-sm font-bold">1</span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-stone-500">Шаг первый</span>
+                </div>
+                <h3 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Откройте <span class="italic text-blue-400">Настройки</span></h3>
+                <p class="text-stone-400 text-lg font-light leading-relaxed mb-6">
+                    Тапните на иконку «Шестерёнка» на главном экране. В самом верху увидите свой профиль Apple ID с именем и email — тапните по нему. На скриншоте показано, как это выглядит на iOS 26.
+                </p>
+                <div class="flex items-center gap-2 text-sm text-stone-500">
+                    <span class="iconify text-blue-400" data-icon="mdi:lightbulb-outline" data-width="18"></span>
+                    Не видите профиль? Проверьте авторизацию в Apple ID
+                </div>
+            </div>
+            <div class="order-1 lg:order-2">
+                <div class="iph gl">
+                    <div class="iph-scr">
+                        <div class="di"></div>
+                        <div class="sb"><span>9:41</span><span class="flex items-center gap-1.5"><span class="iconify" data-icon="mdi:signal-cellular-3" data-width="14"></span><span class="iconify" data-icon="mdi:wifi-strength-4" data-width="14"></span><span class="iconify" data-icon="mdi:battery-80" data-width="20"></span></span></div>
+                        <div class="sc" style="padding-bottom:20px;">
+                            <div class="lt">Настройки</div>
+                            <div class="sr"><span class="iconify" data-icon="mdi:magnify" data-width="16"></span> Поиск</div>
+                            <div class="g" style="position:relative;">
+                                <div class="r" style="background:rgba(0,122,255,0.05);border-radius:14px;">
+                                    <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#5ac8fa,#007aff);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="iconify text-white" data-icon="mdi:account" data-width="28"></span></div>
+                                    <div class="rt"><div style="font-size:17px;font-weight:600;color:#1c1c1e;">Djoker DPR</div><div style="font-size:13px;color:#8e8e93;">djoker@dpr.com</div></div>
+                                    <span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span>
+                                </div>
+                                <div class="pr"></div>
+                            </div>
+                            <div class="g">
+                                <div class="r"><div class="ri" style="background:#ff9500;border-radius:8px;"><span class="iconify" data-icon="mdi:airplane" data-width="16"></span></div><span class="rl">Авиарежим</span><div class="tg"></div></div>
+                                <div class="r"><div class="ri" style="background:#007aff;border-radius:8px;"><span class="iconify" data-icon="mdi:wifi" data-width="16"></span></div><span class="rl">Wi-Fi</span><span class="bt">DjokerNet</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                                <div class="r"><div class="ri" style="background:#007aff;border-radius:8px;"><span class="iconify" data-icon="mdi:bluetooth" data-width="16"></span></div><span class="rl">Bluetooth</span><span class="bt">Вкл.</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                            </div>
+                            <div class="g">
+                                <div class="r"><div class="ri" style="background:#ff3b30;border-radius:8px;"><span class="iconify" data-icon="mdi:bell" data-width="16"></span></div><span class="rl">Уведомления</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                                <div class="r"><div class="ri" style="background:#af52de;border-radius:8px;"><span class="iconify" data-icon="mdi:focus-field-horizontal" data-width="16"></span></div><span class="rl">Фокусирование</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                            </div>
+                        </div>
+                        <div class="hi"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Шаг 2: Медиа и покупки (НОВЫЙ ШАГ!) -->
+        <div class="reveal flex flex-col lg:flex-row items-center gap-12 lg:gap-20 mb-32">
+            <div class="order-1">
+                <div class="iph gl">
+                    <div class="iph-scr">
+                        <div class="di"></div>
+                        <div class="sb"><span>9:41</span><span class="flex items-center gap-1.5"><span class="iconify" data-icon="mdi:signal-cellular-3" data-width="14"></span><span class="iconify" data-icon="mdi:wifi-strength-4" data-width="14"></span><span class="iconify" data-icon="mdi:battery-80" data-width="20"></span></span></div>
+                        <div class="sc" style="padding-bottom:20px;">
+                            <div class="nb"><span class="bb"><span class="iconify" data-icon="mdi:chevron-left" data-width="22"></span> Настройки</span><span style="width:70px;"></span></div>
+                            <div style="text-align:center;padding:6px 0 18px;">
+                                <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#5ac8fa,#007aff);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;"><span class="iconify text-white" data-icon="mdi:account" data-width="38"></span></div>
+                                <div style="font-size:22px;font-weight:700;color:#1c1c1e;">Djoker DPR</div>
+                                <div style="font-size:14px;color:#8e8e93;">djoker@dpr.com</div>
+                            </div>
+                            <div class="g">
+                                <div class="r"><span class="iconify" data-icon="mdi:cloud" data-width="22" style="color:#007aff;"></span><span class="rl">iCloud</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                                <div class="r" style="background:rgba(0,122,255,0.05);position:relative;">
+                                    <span class="iconify" data-icon="mdi:media" data-width="22" style="color:#ff2d55;"></span>
+                                    <div class="rt">
+                                        <div class="rl">Медиа и покупки</div>
+                                        <div class="rs">Россия</div>
+                                    </div>
+                                    <span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span>
+                                    <div class="pr"></div>
+                                </div>
+                                <div class="r"><span class="iconify" data-icon="mdi:gamepad-variant" data-width="22" style="color:#34c759;"></span><span class="rl">Game Center</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                            </div>
+                            <div class="g">
+                                <div class="r"><span class="iconify" data-icon="mdi:login" data-width="22" style="color:#5856d6;"></span><span class="rl">Вход и безопасность</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                                <div class="r"><span class="iconify" data-icon="mdi:credit-card" data-width="22" style="color:#ff9500;"></span><span class="rl">Оплата и доставка</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                                <div class="r"><span class="iconify" data-icon="mdi:translate" data-width="22" style="color:#5ac8fa;"></span><span class="rl">Язык и регион</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                            </div>
+                        </div>
+                        <div class="hi"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-1 order-2">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-sm font-bold">2</span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-stone-500">Шаг второй</span>
+                </div>
+                <h3 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Нажмите <span class="italic text-blue-400">«Медиа и покупки»</span></h3>
+                <p class="text-stone-400 text-lg font-light leading-relaxed mb-6">
+                    В профиле Apple ID найдите пункт <strong class="text-white">«Медиа и покупки»</strong> — он находится сразу под iCloud. Рядом с ним указан текущий регион (например, «Россия»). Именно через этот пункт меняется регион, а не через «Страна/регион» в настройках аккаунта!
+                </p>
+                <div class="gc p-5 mb-4" style="border:1px solid rgba(255,59,48,0.2);background:rgba(255,59,48,0.05);">
+                    <div class="flex items-center gap-2 text-red-400 text-sm font-semibold mb-2">
+                        <span class="iconify" data-icon="mdi:alert-circle" data-width="16"></span>
+                        Частая ошибка
+                    </div>
+                    <p class="text-stone-400 text-sm leading-relaxed">
+                        Многие ищут «Страна/регион» прямо в профиле Apple ID — но на iOS 26 этот пункт управляет только языком и форматом дат. Для смены <strong class="text-white">региона App Store</strong> нужно идти через «Медиа и покупки».
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Шаг 3: Страна/регион внутри Медиа и покупки -->
+        <div class="reveal flex flex-col lg:flex-row items-center gap-12 lg:gap-20 mb-32">
+            <div class="flex-1 order-2 lg:order-1">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-sm font-bold">3</span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-stone-500">Шаг третий</span>
+                </div>
+                <h3 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Найдите <span class="italic text-blue-400">«Страна/регион»</span></h3>
+                <p class="text-stone-400 text-lg font-light leading-relaxed mb-6">
+                    В открывшемся экране «Медиа и покупки» прокрутите вниз — там будет строка <strong class="text-white">«Страна/регион»</strong> с указанием текущей страны. Тапните по ней.
+                </p>
+                <div class="flex items-center gap-2 text-sm text-stone-500">
+                    <span class="iconify text-blue-400" data-icon="mdi:lightbulb-outline" data-width="18"></span>
+                    Если пункт неактивен — сначала выйдите из Медиа и покупки и зайдите заново
+                </div>
+            </div>
+            <div class="order-1 lg:order-2">
+                <div class="iph gl">
+                    <div class="iph-scr">
+                        <div class="di"></div>
+                        <div class="sb"><span>9:42</span><span class="flex items-center gap-1.5"><span class="iconify" data-icon="mdi:signal-cellular-3" data-width="14"></span><span class="iconify" data-icon="mdi:wifi-strength-4" data-width="14"></span><span class="iconify" data-icon="mdi:battery-80" data-width="20"></span></span></div>
+                        <div class="sc" style="padding-bottom:20px;">
+                            <div class="nb"><span class="bb"><span class="iconify" data-icon="mdi:chevron-left" data-width="22"></span> Профиль</span><span style="width:70px;"></span></div>
+                            <div style="font-size:22px;font-weight:700;color:#1c1c1e;margin-bottom:16px;">Медиа и покупки</div>
+                            <div class="g">
+                                <div class="r">
+                                    <span class="iconify" data-icon="mdi:account-circle" data-width="22" style="color:#007aff;"></span>
+                                    <div class="rt"><div class="rl">Djoker DPR</div><div class="rs">djoker@dpr.com</div></div>
+                                </div>
+                            </div>
+                            <div class="g">
+                                <div class="r"><span class="iconify" data-icon="mdi:refresh" data-width="22" style="color:#8e8e93;"></span><span class="rl">Обновить скрытые покупки</span></div>
+                            </div>
+                            <div class="g" style="position:relative;">
+                                <div class="r" style="background:rgba(0,122,255,0.05);">
+                                    <span class="iconify" data-icon="mdi:earth" data-width="22" style="color:#007aff;"></span>
+                                    <div class="rt"><div class="rl">Страна/регион</div><div class="rs">Россия</div></div>
+                                    <span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span>
+                                    <div class="pr"></div>
+                                </div>
+                            </div>
+                            <div class="g">
+                                <div class="r"><span class="iconify" data-icon="mdi:gift" data-width="22" style="color:#ff9500;"></span><span class="rl">Подарочные карты</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                                <div class="r"><span class="iconify" data-icon="mdi:bell-ring-outline" data-width="22" style="color:#ff3b30;"></span><span class="rl">Уведомления</span><div class="tg on"></div></div>
+                            </div>
+                        </div>
+                        <div class="hi"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Шаг 4: Выбор страны -->
+        <div class="reveal flex flex-col lg:flex-row items-center gap-12 lg:gap-20 mb-32">
+            <div class="order-1">
+                <div class="iph gl">
+                    <div class="iph-scr">
+                        <div class="di"></div>
+                        <div class="sb"><span>9:42</span><span class="flex items-center gap-1.5"><span class="iconify" data-icon="mdi:signal-cellular-3" data-width="14"></span><span class="iconify" data-icon="mdi:wifi-strength-4" data-width="14"></span><span class="iconify" data-icon="mdi:battery-80" data-width="20"></span></span></div>
+                        <div class="sc" style="padding-bottom:20px;">
+                            <div class="nb"><span class="bb"><span class="iconify" data-icon="mdi:chevron-left" data-width="22"></span> Назад</span><span style="width:70px;"></span></div>
+                            <div class="lt" style="font-size:28px;">Страна/регион</div>
+                            <div class="sr"><span class="iconify" data-icon="mdi:magnify" data-width="16"></span> Поиск страны</div>
+                            <div class="g" style="position:relative;">
+                                <div class="r" style="background:rgba(0,122,255,0.05);border-radius:14px;">
+                                    <span style="font-size:24px;">🇺🇸</span>
+                                    <div class="rt"><div class="rl">Соединённые Штаты</div></div>
+                                    <div class="pr"></div>
+                                </div>
+                                <div class="r"><span style="font-size:24px;">🇹🇷</span><span class="rl">Турция</span></div>
+                                <div class="r"><span style="font-size:24px;">🇰🇿</span><span class="rl">Казахстан</span></div>
+                                <div class="r"><span style="font-size:24px;">🇬🇪</span><span class="rl">Грузия</span></div>
+                                <div class="r"><span style="font-size:24px;">🇩🇪</span><span class="rl">Германия</span></div>
+                                <div class="r"><span style="font-size:24px;">🇬🇧</span><span class="rl">Великобритания</span></div>
+                                <div class="r"><span style="font-size:24px;">🇯🇵</span><span class="rl">Япония</span></div>
+                                <div class="r"><span style="font-size:24px;">🇰🇷</span><span class="rl">Южная Корея</span></div>
+                                <div class="r"><span style="font-size:24px;">🇦🇪</span><span class="rl">ОАЭ</span></div>
+                            </div>
+                        </div>
+                        <div class="hi"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-1 order-2">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-sm font-bold">4</span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-stone-500">Шаг четвёртый</span>
+                </div>
+                <h3 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Выберите <span class="italic text-blue-400">новый регион</span></h3>
+                <p class="text-stone-400 text-lg font-light leading-relaxed mb-6">
+                    Тапните «Страна/регион» вверху и выберите нужную страну. На iOS 26 — список с флагами и поисковой строкой для быстрой навигации.
+                </p>
+                <div class="gc p-5">
+                    <div class="flex items-center gap-2 text-yellow-400 text-sm font-semibold mb-3"><span class="iconify" data-icon="mdi:star" data-width="16"></span> Популярные регионы от DjokerDPR</div>
+                    <div class="grid grid-cols-2 gap-3 text-sm text-stone-300">
+                        <span class="flex items-center gap-2"><span class="text-lg">🇺🇸</span> США — максимум контента</span>
+                        <span class="flex items-center gap-2"><span class="text-lg">🇰🇿</span> Казахстан — рубли, русский</span>
+                        <span class="flex items-center gap-2"><span class="text-lg">🇹🇷</span> Турция — дешёвые подписки</span>
+                        <span class="flex items-center gap-2"><span class="text-lg">🇬🇪</span> Грузия — близко к РФ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Шаг 5: Заполнить данные -->
+        <div class="reveal flex flex-col lg:flex-row items-center gap-12 lg:gap-20 mb-32">
+            <div class="flex-1 order-2 lg:order-1">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-sm font-bold">5</span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-stone-500">Шаг пятый</span>
+                </div>
+                <h3 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Заполните <span class="italic text-blue-400">данные</span></h3>
+                <p class="text-stone-400 text-lg font-light leading-relaxed mb-6">
+                    Заполните адрес и телефон нового региона. Способ оплаты — «Нет» (хватит для бесплатных приложений). Для покупок понадобится карта или подарочная карта нужного региона.
+                </p>
+                <div class="gc p-5">
+                    <div class="flex items-center gap-2 text-green-400 text-sm font-semibold mb-2"><span class="iconify" data-icon="mdi:check-decagram" data-width="16"></span> Лайфхак от DjokerDPR</div>
+                    <p class="text-stone-400 text-sm leading-relaxed">«Нет» в способе оплаты позволяет скачивать все бесплатные приложения без привязки карты.</p>
+                </div>
+            </div>
+            <div class="order-1 lg:order-2">
+                <div class="iph gl">
+                    <div class="iph-scr">
+                        <div class="di"></div>
+                        <div class="sb"><span>9:42</span><span class="flex items-center gap-1.5"><span class="iconify" data-icon="mdi:signal-cellular-3" data-width="14"></span><span class="iconify" data-icon="mdi:wifi-strength-4" data-width="14"></span><span class="iconify" data-icon="mdi:battery-80" data-width="20"></span></span></div>
+                        <div class="sc" style="padding-bottom:20px;">
+                            <div class="nb"><span class="bb"><span class="iconify" data-icon="mdi:chevron-left" data-width="22"></span> Назад</span><span style="width:70px;"></span></div>
+                            <div class="lt" style="font-size:22px;">🇺🇸 Соединённые Штаты</div>
+                            <div class="g">
+                                <div class="r"><span class="rl">Способ оплаты</span><span class="bt">Нет</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                                <div class="r"><span class="rl">Адрес выставления счёта</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                                <div class="r"><span class="rl">Телефон</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                            </div>
+                            <div class="g">
+                                <div class="r"><span class="rl">Условия и условия</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                                <div class="r"><span class="rl">Политика конфиденциальности</span><span class="iconify ch" data-icon="mdi:chevron-right" data-width="18"></span></div>
+                            </div>
+                            <div style="text-align:center;padding:10px 0;"><div style="font-size:12px;color:#8e8e93;line-height:1.6;">Нажмите «Согласиться» для подтверждения<br>смены страны/региона</div></div>
+                            <div class="bbn">Согласиться</div>
+                        </div>
+                        <div class="hi"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Шаг 6: Подтверждение -->
+        <div class="reveal flex flex-col lg:flex-row items-center gap-12 lg:gap-20 mb-16">
+            <div class="order-1">
+                <div class="iph gl">
+                    <div class="iph-scr" style="background:rgba(0,0,0,0.4);">
+                        <div class="di"></div>
+                        <div class="sb sb-d"><span>9:42</span><span class="flex items-center gap-1.5"><span class="iconify" data-icon="mdi:signal-cellular-3" data-width="14"></span><span class="iconify" data-icon="mdi:wifi-strength-4" data-width="14"></span><span class="iconify" data-icon="mdi:battery-80" data-width="20"></span></span></div>
+                        <div style="display:flex;align-items:center;justify-content:center;height:calc(100% - 50px);padding:0 16px;">
+                            <div class="ab">
+                                <div class="abt">Изменение страны/региона</div>
+                                <div class="abx">При смене страны/региона вы не сможете воспользоваться оставшимся балансом Apple ID, а также некоторые приложения и контент могут стать недоступны.</div>
+                                <div class="aba">
+                                    <div class="abi abc">Отменить</div>
+                                    <div class="abi abk">Изменить</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hi"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-1 order-2">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center text-sm font-bold">6</span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-stone-500">Финал</span>
+                </div>
+                <h3 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Подтвердите <span class="italic text-green-400">смену</span></h3>
+                <p class="text-stone-400 text-lg font-light leading-relaxed mb-6">
+                    Появится предупреждение Apple. Нажмите <strong class="text-white">«Изменить»</strong> — и готово! App Store обновится автоматически, вы увидите приложения нового региона.
+                </p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-green-500/10 flex items-center justify-center"><span class="iconify text-green-400" data-icon="mdi:check-circle" data-width="28"></span></div>
+                    <div><div class="font-semibold">Готово!</div><div class="text-stone-500 text-sm">Регион успешно изменён</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success -->
+        <div class="reveal gc p-10 md:p-14 text-center border border-green-500/20" style="background:linear-gradient(135deg,rgba(52,199,89,0.05),rgba(0,122,255,0.05));">
+            <div class="w-20 h-20 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-6"><span class="iconify text-green-400" data-icon="mdi:check-decagram" data-width="42"></span></div>
+            <h3 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Способ 1 завершён</h3>
+            <p class="text-stone-400 text-lg font-light leading-relaxed max-w-2xl mx-auto mb-8">Ваш Apple ID переключился на новый регион через Медиа и покупки. App Store обновлён, доступны приложения выбранной страны.</p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <span class="px-4 py-2 rounded-full bg-green-500/10 text-green-400 text-sm font-medium flex items-center gap-1.5"><span class="iconify" data-icon="mdi:check" data-width="16"></span> App Store обновлён</span>
+                <span class="px-4 py-2 rounded-full bg-green-500/10 text-green-400 text-sm font-medium flex items-center gap-1.5"><span class="iconify" data-icon="mdi:check" data-width="16"></span> Доступ к приложениям</span>
+                <span class="px-4 py-2 rounded-full bg-blue-500/10 text-blue-400 text-sm font-medium flex items-center gap-1.5"><span class="iconify" data-icon="mdi:check" data-width="16"></span> iCloud не затронут</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="max-w-6xl mx-auto px-6"><div class="border-t border-white/5"></div></div>
+
+<!-- ==================== СПОСОБ 2: НОВЫЙ APPLE ID ==================== -->
+<section id="new-account" class="py-32 px-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="reveal text-center mb-4">
+            <span class="text-xs font-bold uppercase tracking-[0.3em] text-green-400 mb-4 block">Способ 2</span>
+            <h2 class="font-serif text-4xl md:text-6xl leading-[0.85] tracking-tighter">Новый Apple ID</h2>
+        </div>
+        <div class="reveal text-center mb-20"><p class="text-stone-400 text-lg font-light max-w-2xl mx-auto">Отдельный аккаунт с нужным регионом — основной Apple ID остаётся без изменений</p></div>
+
+        <!-- Новый ID Шаг 1 -->
+        <div class="reveal flex flex-col lg:flex-row items-center gap-12 lg:gap-20 mb-32">
+            <div class="flex-1 order-2 lg:order-1">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center text-sm font-bold">1</span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-stone-500">Новый ID — шаг 1</span>
+                </div>
+                <h3 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">App Store → <span class="italic text-green-400">Создать Apple ID</span></h3>
+                <p class="text-stone-400 text-lg font-light leading-relaxed mb-6">
+                    Откройте App Store → тапните аватар в правом верхнем углу → прокрутите вниз → «Выйти» (если авторизованы). Затем снова нажмите аватар и выберите <strong class="text-white">«Создать новый Apple ID»</strong>.
+                </p>
+                <div class="gc p-5">
+                    <div class="flex items-center gap-2 text-green-400 text-sm font-semibold mb-2"><span class="iconify" data-icon="mdi:information-outline" data-width="16"></span> Зачем отдельный аккаунт?</div>
+                    <p class="text-stone-400 text-sm leading-relaxed">Основной Apple ID оставляете как есть. Новый используете только для App Store другого региона. Переключение между ними — пара тапов.</p>
+                </div>
+            </div>
+            <div class="order-1 lg:order-2">
+                <div class="iph gl">
+                    <div class="iph-scr">
+                        <div class="di"></div>
+                        <div class="sb"><span>9:43</span><span class="flex items-center gap-1.5"><span class="iconify" data-icon="mdi:signal-cellular-3" data-width="14"></span><span class="iconify" data-icon="mdi:wifi-strength-4" data-width="14"></span><span class="iconify" data-icon="mdi:battery-80" data-width="20"></span></span></div>
+                        <div class="sc" style="padding-bottom:20px;">
+                            <div class="nb" style="justify-content:flex-end;padding:2px 0 8px;">
+                                <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#5ac8fa,#007aff);display:flex;align-items:center;justify-content:center;"><span class="iconify text-white" data-icon="mdi:account" data-width="18"></span></div>
+                            </div>
+                            <div style="font-size:28px;font-weight:800;color:#1c1c1e;margin-bottom:16px;letter-spacing:-0.5px;">Сегодня</div>
+                            <div style="margin-bottom:16px;">
+                                <div style="font-size:13px;color:#8e8e93;font-weight:600;text-transform:uppercase;margin-bottom:8px;">Рекомендуемое</div>
+                                <div style="display:flex;gap:12px;overflow-x:auto;">
+                                    <div style="min-width:90px;">
+                                        <div style="width:90px;height:90px;border-radius:20px;background:linear-gradient(135deg,#ff6b35,#ff2d55);display:flex;align-items:center;justify-content:center;margin-bottom:4px;"><span class="iconify text-white" data-icon="mdi:play" data-width="30"></span></div>
+                                        <div style="font-size:11px;color:#1c1c1e;font-weight:500;">Telegram</div>
+                                    </div>
+                                    <div style="min-width:90px;">
+                                        <div style="width:90px;height:90px;border-radius:20px;background:linear-gradient(135deg,#34c759,#30d158);display:flex;align-items:center;justify-content:center;margin-bottom:4px;"><span class="iconify text-white" data-icon="mdi:whatsapp" data-width="30"></span></div>
+                                        <div style="font-size:11px;color:#1c1c1e;font-weight:500;">WhatsApp</div>
+                                    </div>
+                                    <div style="min-width:90px;">
+                                        <div style="width:90px;height:90px;border-radius:20px;background:linear-gradient(135deg,#5856d6,#af52de);display:flex;align-items:center;justify-content:center;margin-bottom:4px;"><span class="iconify text-white" data-icon="mdi:music" data-width="30"></span></div>
+                                        <div style="font-size:11px;color:#1c1c1e;font-weight:500;">Spotify</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="g" style="position:relative;">
+                                <div class="r" style="background:rgba(52,199,89,0.05);border-radius:14px;">
+                                    <span class="iconify" data-icon="mdi:account-plus" data-width="22" style="color:#34c759;"></span>
+                                    <span class="rl" style="color:#34c759;font-weight:600;">Создать новый Apple ID</span>
+                                </div>
+                                <div class="pr pr-g"></div>
+                            </div>
+                            <div class="g">
+                                <div class="r"><span class="iconify" data-icon="mdi:login" data-width="22" style="color:#007aff;"></span><span class="rl">Войти в существующий Apple ID</span></div>
+                            </div>
+                            <div style="padding:12px 0;text-align:center;"><span style="font-size:12px;color:#8e8e93;">Вы вышли из аккаунта Djoker DPR</span></div>
+                        </div>
+                        <div class="hi"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Новый ID Шаг 2 -->
+        <div class="reveal flex flex-col lg:flex-row items-center gap-12 lg:gap-20 mb-32">
+            <div class="order-1">
+                <div class="iph gl">
+                    <div class="iph-scr">
+                        <div class="di"></div>
+                        <div class="sb"><span>9:43</span><span class="flex items-center gap-1.5"><span class="iconify" data-icon="mdi:signal-cellular-3" data-width="14"></span><span class="iconify" data-icon="mdi:wifi-strength-4" data-width="14"></span><span class="iconify" data-icon="mdi:battery-80" data-width="20"></span></span></div>
+                        <div class="sc" style="padding-bottom:20px;">
+                            <div class="nb"><span class="bb"><span class="iconify" data-icon="mdi:chevron-left" data-width="22"></span> Назад</span><span style="width:70px;"></span></div>
+                            <div style="font-size:22px;font-weight:700;color:#1c1c1e;margin-bottom:16px;">Создать Apple ID</div>
+                            <div class="ig">
+                                <div class="ir"><span class="il">Имя</span><span class="iv f">Djoker</span></div>
+                                <div class="ir"><span class="il">Фамилия</span><span class="iv f">DPR</span></div>
+                            </div>
+                            <div class="ig">
+                                <div class="ir"><span class="il">Дата рождения</span><span class="iv f">15.06.2000</span></div>
+                            </div>
+                            <div class="ig">
+                                <div class="ir"><span class="il">Email</span><span class="iv f">djoker.us@gmail.com</span></div>
+                                <div class="ir"><span class="il">Пароль</span><span class="iv">••••••••••</span></div>
+                                <div class="ir"><span class="il">Подтвердить</span><span class="iv">••••••••••</span></div>
+                            </div>
+                            <div class="ig">
+                                <div class="ir"><span class="il">Телефон</span><span class="iv f">+1 (555) 012-34</span></div>
+                            </div>
+                            <div class="gbn">Далее</div>
+                        </div>
+                        <div class="hi"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-1 order-2">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center text-sm font-bold">2</span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-stone-500">Новый ID — шаг 2</span>
+                </div>
+                <h3 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Заполните <span class="italic text-green-400">данные</span></h3>
+                <p class="text-stone-400 text-lg font-light leading-relaxed mb-6">Введите имя, фамилию, дату рождения, email и пароль. Нужен отдельный email, не привязанный к другому Apple ID.</p>
+                <div class="gc p-5" style="border:1px solid rgba(255,149,0,0.2);background:rgba(255,149,0,0.05);">
+                    <div class="flex items-center gap-2 text-yellow-400 text-sm font-semibold mb-2"><span class="iconify" data-icon="mdi:alert-circle-outline" data-width="16"></span> Важно про дату рождения</div>
+                    <p class="text-stone-400 text-sm leading-relaxed">Укажите возраст 18+. Иначе Apple запросит данные родителя и привязку к его аккаунту.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Новый ID Шаг 3 -->
+        <div class="reveal flex flex-col lg:flex-row items-center gap-12 lg:gap-20 mb-32">
+            <div class="flex-1 order-2 lg:order-1">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center text-sm font-bold">3</span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-stone-500">Новый ID — шаг 3</span>
+                </div>
+                <h3 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Выберите <span class="italic text-green-400">регион оплаты</span></h3>
+                <p class="text-stone-400 text-lg font-light leading-relaxed mb-6">Появится экран «Выставление счёта». Выбор страны здесь определит регион нового Apple ID. Выбирайте осознанно — изменить будет сложнее.</p>
+                <div class="flex items-center gap-2 text-sm text-stone-500"><span class="iconify text-green-400" data-icon="mdi:lightbulb-outline" data-width="18"></span> Этот регион зафиксируется для аккаунта</div>
+            </div>
+            <div class="order-1 lg:order-2">
+                <div class="iph gl">
+                    <div class="iph-scr">
+                        <div class="di"></div>
+                        <div class="sb"><span>9:44</span><span class="flex items-center gap-1.5"><span class="iconify" data-icon="mdi:signal-cellular-3" data-width="14"></span><span class="iconify" data-icon="mdi:wifi-strength-4" data-width="14"></span><span class="iconify" data-icon="mdi:battery-80" data-width="20"></span></span></div>
+                        <div class="sc" style="padding-bottom:20px;">
+                            <div class="nb"><span class="bb"><span class="iconify" data-icon="mdi:chevron-left" data-width="22"></span> Назад</span><span style="width:70px;"></span></div>
+                            <div style="font-size:22px;font-weight:700;color:#1c1c1e;margin-bottom:4px;">Выставление счёта</div>
+                            <div style="font-size:14px;color:#8e8e93;margin-bottom:16px;">Выберите страну или регион для вашего Apple ID</div>
+                            <div class="g" style="position:relative;">
+                                <div class="r" style="background:rgba(52,199,89,0.05);border-radius:14px;">
+                                    <span style="font-size:24px;">🇺🇸</span>
+                                    <div class="rt"><div class="rl">Соединённые Штаты</div></div>
+                                    <div class="pr pr-g"></div>
+                                </div>
+                                <div class="r"><span style="font-size:24px;">🇰🇿</span><span class="rl">Казахстан</span></div>
+                                <div class="r"><span style="font-size:24px;">🇹🇷</span><span class="rl">Турция</span></div>
+                                <div class="r"><span style="font-size:24px;">🇬🇪</span><span class="rl">Грузия</span></div>
+                                <div class="r"><span style="font-size:24px;">🇩🇪</span><span class="rl">Германия</span></div>
+                                <div class="r"><span style="font-size:24px;">🇬🇧</span><span class="rl">Великобритания</span></div>
+                            </div>
+                        </div>
+                        <div class="hi"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Новый ID Шаг 4 -->
+        <div class="reveal flex flex-col lg:flex-row items-center gap-12 lg:gap-20 mb-32">
+            <div class="order-1">
+                <div class="iph gl">
+                    <div class="iph-scr">
+                        <div class="di"></div>
+                        <div class="sb"><span>9:44</span><span class="flex items-center gap-1.5"><span class="iconify" data-icon="mdi:signal-cellular-3" data-width="14"></span><span class="iconify" data-icon="mdi:wifi-strength-4" data-width="14"></span><span class="iconify" data-icon="mdi:battery-80" data-width="20"></span></span></div>
+                        <div class="sc" style="padding-bottom:20px;">
+                            <div class="nb"><span class="bb"><span class="iconify" data-icon="mdi:chevron-left" data-width="22"></span> Назад</span><span style="width:70px;"></span></div>
+                            <div style="font-size:22px;font-weight:700;color:#1c1c1e;margin-bottom:16px;">Адрес оплаты</div>
+                            <div class="ig">
+                                <div class="ir"><span class="il">Улица</span><span class="iv f">123 Main St</span></div>
+                                <div class="ir"><span class="il">Квартира</span><span class="iv f">Apt 4B</span></div>
+                                <div class="ir"><span class="il">Город</span><span class="iv f">New York</span></div>
+                                <div class="ir"><span class="il">Штат</span><span class="iv f">NY</span></div>
+                                <div class="ir"><span class="il">Индекс</span><span class="iv f">10001</span></div>
+                                <div class="ir"><span class="il">Телефон</span><span class="iv f">+1 555-012-3456</span></div>
+                            </div>
+                            <div style="padding:8px 0;"><span style="font-size:12px;color:#8e8e93;line-height:1.5;">Используйте генератор адресов<br>для заполнения полей</span></div>
+                            <div class="gbn">Далее</div>
+                        </div>
+                        <div class="hi"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-1 order-2">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center text-sm font-bold">4</span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-stone-500">Новый ID — шаг 4</span>
+                </div>
+                <h3 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Заполните <span class="italic text-green-400">адрес</span></h3>
+                <p class="text-stone-400 text-lg font-light leading-relaxed mb-6">Введите адрес в формате выбранной страны. Apple не проверяет адрес физически — используйте любой реальный адрес из Google Maps.</p>
+                <div class="gc p-5">
+                    <div class="flex items-center gap-2 text-green-400 text-sm font-semibold mb-2"><span class="iconify" data-icon="mdi:check-decagram" data-width="16"></span> Лайфхак от DjokerDPR</div>
+                    <p class="text-stone-400 text-sm leading-relaxed">Найдите в Google Maps любой адрес в Нью-Йорке и используйте его. Телефон — любой в формате +1. Способ оплаты — «Нет».</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Новый ID Шаг 5 - Код -->
+        <div class="reveal flex flex-col lg:flex-row items-center gap-12 lg:gap-20 mb-16">
+            <div class="flex-1 order-2 lg:order-1">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center text-sm font-bold">5</span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-stone-500">Новый ID — шаг 5</span>
+                </div>
+                <h3 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Подтвердите <span class="italic text-green-400">email</span></h3>
+                <p class="text-stone-400 text-lg font-light leading-relaxed mb-6">Apple отправит 6-значный код на email. Введите его, примите условия — и новый Apple ID готов!</p>
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-green-500/10 flex items-center justify-center"><span class="iconify text-green-400" data-icon="mdi:check-circle" data-width="28"></span></div>
+                    <div><div class="font-semibold">Новый Apple ID создан!</div><div class="text-stone-500 text-sm">Регион: США • Без карты</div></div>
+                </div>
+                <div class="gc p-5">
+                    <div class="flex items-center gap-2 text-blue-400 text-sm font-semibold mb-2"><span class="iconify" data-icon="mdi:swap-horizontal" data-width="16"></span> Как переключаться</div>
+                    <p class="text-stone-400 text-sm leading-relaxed">App Store → аватар → выйти → войти с другим ID. 10 секунд. iCloud при этом не переключается.</p>
+                </div>
+            </div>
+            <div class="order-1 lg:order-2">
+                <div class="iph gl">
+                    <div class="iph-scr">
+                        <div class="di"></div>
+                        <div class="sb"><span>9:45</span><span class="flex items-center gap-1.5"><span class="iconify" data-icon="mdi:signal-cellular-3" data-width="14"></span><span class="iconify" data-icon="mdi:wifi-strength-4" data-width="14"></span><span class="iconify" data-icon="mdi:battery-80" data-width="20"></span></span></div>
+                        <div class="sc" style="padding-bottom:20px;">
+                            <div class="nb"><span class="bb"><span class="iconify" data-icon="mdi:chevron-left" data-width="22"></span> Назад</span><span style="width:70px;"></span></div>
+                            <div style="font-size:22px;font-weight:700;color:#1c1c1e;margin-bottom:4px;">Подтверждение email</div>
+                            <div style="font-size:14px;color:#8e8e93;margin-bottom:20px;">Введите код, отправленный на djoker.us@gmail.com</div>
+                            <div style="display:flex;gap:8px;justify-content:center;margin-bottom:24px;">
+                                <div style="width:46px;height:52px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#1c1c1e;box-shadow:0 0 0 0.5px rgba(0,0,0,0.04);">4</div>
+                                <div style="width:46px;height:52px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#1c1c1e;box-shadow:0 0 0 0.5px rgba(0,0,0,0.04);">7</div>
+                                <div style="width:46px;height:52px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#1c1c1e;box-shadow:0 0 0 0.5px rgba(0,0,0,0.04);">2</div>
+                                <div style="width:46px;height:52px;background:#007aff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#fff;box-shadow:0 4px 12px rgba(0,122,255,0.3);">9</div>
+                                <div style="width:46px;height:52px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#8e8e93;box-shadow:0 0 0 0.5px rgba(0,0,0,0.04);">—</div>
+                                <div style="width:46px;height:52px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#8e8e93;box-shadow:0 0 0 0.5px rgba(0,0,0,0.04);">—</div>
+                            </div>
+                            <div class="gbn">Далее</div>
+                            <div style="text-align:center;margin-top:16px;"><span style="font-size:13px;color:#007aff;">Отправить код повторно</span></div>
+                        </div>
+                        <div class="hi"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- New ID success -->
+        <div class="reveal gc p-10 md:p-14 text-center border border-green-500/20" style="background:linear-gradient(135deg,rgba(52,199,89,0.05),rgba(0,122,255,0.05));">
+            <div class="w-20 h-20 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-6"><span class="iconify text-green-400" data-icon="mdi:account-check" data-width="42"></span></div>
+            <h3 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Новый Apple ID готов</h3>
+            <p class="text-stone-400 text-lg font-light leading-relaxed max-w-2xl mx-auto mb-8">Два аккаунта: основной и региональный. Переключайтесь в App Store за 10 секунд — iCloud, сообщения и контакты не затрагиваются.</p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <span class="px-4 py-2 rounded-full bg-green-500/10 text-green-400 text-sm font-medium flex items-center gap-1.5"><span class="iconify" data-icon="mdi:check" data-width="16"></span> App Store нового региона</span>
+                <span class="px-4 py-2 rounded-full bg-blue-500/10 text-blue-400 text-sm font-medium flex items-center gap-1.5"><span class="iconify" data-icon="mdi:check" data-width="16"></span> iCloud не затронут</span>
+                <span class="px-4 py-2 rounded-full bg-purple-500/10 text-purple-400 text-sm font-medium flex items-center gap-1.5"><span class="iconify" data-icon="mdi:check" data-width="16"></span> Переключение за 10 сек</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Сравнение -->
+<section class="py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+        <div class="reveal text-center mb-16">
+            <span class="text-xs font-bold uppercase tracking-[0.3em] text-stone-500 mb-4 block">Сравнение</span>
+            <h2 class="font-serif text-3xl md:text-5xl leading-[0.85] tracking-tighter">Что выбрать?</h2>
+        </div>
+        <div class="reveal gc overflow-hidden">
+            <div class="grid grid-cols-3 text-center border-b border-white/5">
+                <div class="p-5 text-stone-500 text-sm font-semibold">Параметр</div>
+                <div class="p-5 text-blue-400 text-sm font-semibold border-l border-white/5">Смена региона</div>
+                <div class="p-5 text-green-400 text-sm font-semibold border-l border-white/5">Новый Apple ID</div>
+            </div>
+            <div class="grid grid-cols-3 text-center border-b border-white/5"><div class="p-4 text-stone-400 text-sm">Данные</div><div class="p-4 text-green-400 text-sm border-l border-white/5">✅ Сохраняются</div><div class="p-4 text-stone-500 text-sm border-l border-white/5">⚠️ Только App Store</div></div>
+            <div class="grid grid-cols-3 text-center border-b border-white/5"><div class="p-4 text-stone-400 text-sm">Покупки</div><div class="p-4 text-red-400 text-sm border-l border-white/5">❌ Теряются</div><div class="p-4 text-green-400 text-sm border-l border-white/5">✅ Сохраняются</div></div>
+            <div class="grid grid-cols-3 text-center border-b border-white/5"><div class="p-4 text-stone-400 text-sm">Подписки</div><div class="p-4 text-red-400 text-sm border-l border-white/5">❌ Отменяются</div><div class="p-4 text-green-400 text-sm border-l border-white/5">✅ Работают</div></div>
+            <div class="grid grid-cols-3 text-center border-b border-white/5"><div class="p-4 text-stone-400 text-sm">Сложность</div><div class="p-4 text-yellow-400 text-sm border-l border-white/5">⚡ 6 шагов</div><div class="p-4 text-yellow-400 text-sm border-l border-white/5">⚡ 5 шагов</div></div>
+            <div class="grid grid-cols-3 text-center border-b border-white/5"><div class="p-4 text-stone-400 text-sm">Частота смены</div><div class="p-4 text-red-400 text-sm border-l border-white/5">⏳ 1 раз / 90 дней</div><div class="p-4 text-green-400 text-sm border-l border-white/5">✅ Без ограничений</div></div>
+            <div class="grid grid-cols-3 text-center"><div class="p-4 text-stone-400 text-sm">Рекомендация</div><div class="p-4 text-stone-400 text-sm border-l border-white/5">Если нет покупок</div><div class="p-4 text-green-400 text-sm font-semibold border-l border-white/5">⭐ Лучший выбор</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Важно -->
+<section id="important" class="py-32 px-6 rounded-t-[3rem]" style="background:linear-gradient(to bottom,rgba(28,25,23,0.5),transparent);">
+    <div class="max-w-4xl mx-auto">
+        <div class="reveal text-center mb-16">
+            <span class="text-xs font-bold uppercase tracking-[0.3em] text-yellow-500 mb-4 block">Обратите внимание</span>
+            <h2 class="font-serif text-4xl md:text-6xl leading-[0.85] tracking-tighter">Важно знать</h2>
+        </div>
+        <div class="space-y-4">
+            <div class="reveal gc p-6 flex gap-4 items-start hover:bg-white/5 transition-colors cursor-pointer" onclick="this.querySelector('.dt').classList.toggle('hidden')">
+                <div class="w-10 h-10 rounded-xl bg-yellow-500/10 flex items-center justify-center flex-shrink-0 mt-0.5"><span class="iconify text-yellow-500" data-icon="mdi:alert-circle-outline" data-width="22"></span></div>
+                <div class="flex-1">
+                    <h4 class="font-semibold text-lg mb-1">Подписки не переносятся при смене региона</h4>
+                    <p class="text-stone-400 text-sm leading-relaxed">Отмените перед сменой. При новом ID — подписки основного аккаунта не затрагиваются.</p>
+                    <div class="dt hidden mt-3 p-4 rounded-xl bg-white/5 text-stone-400 text-sm leading-relaxed">Настройки → Ваше имя → Подписки → Отменить.</div>
+                </div>
+                <span class="iconify text-stone-600 flex-shrink-0" data-icon="mdi:chevron-down" data-width="20"></span>
+            </div>
+            <div class="reveal gc p-6 flex gap-4 items-start hover:bg-white/5 transition-colors cursor-pointer" onclick="this.querySelector('.dt').classList.toggle('hidden')">
+                <div class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center flex-shrink-0 mt-0.5"><span class="iconify text-red-400" data-icon="mdi:cash-off" data-width="22"></span></div>
+                <div class="flex-1">
+                    <h4 class="font-semibold text-lg mb-1">Баланс сгорает при смене региона</h4>
+                    <p class="text-stone-400 text-sm leading-relaxed">Потратьте всё до смены. При новом ID этой проблемы нет.</p>
+                    <div class="dt hidden mt-3 p-4 rounded-xl bg-white/5 text-stone-400 text-sm leading-relaxed">Купите подарочную карту или обратитесь в поддержку Apple.</div>
+                </div>
+                <span class="iconify text-stone-600 flex-shrink-0" data-icon="mdi:chevron-down" data-width="20"></span>
+            </div>
+            <div class="reveal gc p-6 flex gap-4 items-start hover:bg-white/5 transition-colors cursor-pointer" onclick="this.querySelector('.dt').classList.toggle('hidden')">
+                <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center flex-shrink-0 mt-0.5"><span class="iconify text-blue-400" data-icon="mdi:cloud-sync-outline" data-width="22"></span></div>
+                <div class="flex-1">
+                    <h4 class="font-semibold text-lg mb-1">iCloud не затрагивается (оба способа)</h4>
+                    <p class="text-stone-400 text-sm leading-relaxed">Фото, заметки, файлы — всё остаётся. При новом ID переключается только App Store.</p>
+                    <div class="dt hidden mt-3 p-4 rounded-xl bg-white/5 text-stone-400 text-sm leading-relaxed">iCloud привязан к аккаунту, а не к региону.</div>
+                </div>
+                <span class="iconify text-stone-600 flex-shrink-0" data-icon="mdi:chevron-down" data-width="20"></span>
+            </div>
+            <div class="reveal gc p-6 flex gap-4 items-start hover:bg-white/5 transition-colors cursor-pointer" onclick="this.querySelector('.dt').classList.toggle('hidden')">
+                <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center flex-shrink-0 mt-0.5"><span class="iconify text-purple-400" data-icon="mdi:timer-sand" data-width="22"></span></div>
+                <div class="flex-1">
+                    <h4 class="font-semibold text-lg mb-1">Ограничение: 1 смена региона за 90 дней</h4>
+                    <p class="text-stone-400 text-sm leading-relaxed">Создавая отдельный аккаунт — можно иметь сколько угодно ID разных регионов без ограничений.</p>
+                    <div class="dt hidden mt-3 p-4 rounded-xl bg-white/5 text-stone-400 text-sm leading-relaxed">Рекомендация: основной оставьте как есть, для каждого региона — отдельный ID.</div>
+                </div>
+                <span class="iconify text-stone-600 flex-shrink-0" data-icon="mdi:chevron-down" data-width="20"></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Предупреждения -->
+<section id="warning" class="py-32 px-6 rounded-t-[3rem]" style="background:linear-gradient(to bottom,rgba(127,29,29,0.12),transparent);">
+    <div class="max-w-4xl mx-auto">
+        <div class="reveal text-center mb-16">
+            <span class="text-xs font-bold uppercase tracking-[0.3em] text-red-400 mb-4 block">Осторожно</span>
+            <h2 class="font-serif text-4xl md:text-6xl leading-[0.85] tracking-tighter">Предупреждения</h2>
+        </div>
+        <div class="reveal grid md:grid-cols-2 gap-6">
+            <div class="rounded-2xl border border-red-500/20 p-8" style="background:rgba(127,29,29,0.08);"><span class="iconify text-red-400 mb-4" data-icon="mdi:account-cancel-outline" data-width="36"></span><h4 class="font-semibold text-lg mb-2">Не удаляйте старый Apple ID</h4><p class="text-stone-400 text-sm leading-relaxed">Потеря всех данных, покупок и истории. Используйте смену региона или создайте новый.</p></div>
+            <div class="rounded-2xl border border-red-500/20 p-8" style="background:rgba(127,29,29,0.08);"><span class="iconify text-red-400 mb-4" data-icon="mdi:vpn-lock" data-width="36"></span><h4 class="font-semibold text-lg mb-2">VPN не нужен для смены региона</h4><p class="text-stone-400 text-sm leading-relaxed">Смена региона — встроенная функция. Если говорят, что нужен VPN — вас обманывают.</p></div>
+            <div class="rounded-2xl border border-red-500/20 p-8" style="background:rgba(127,29,29,0.08);"><span class="iconify text-red-400 mb-4" data-icon="mdi:currency-usd-off" data-width="36"></span><h4 class="font-semibold text-lg mb-2">Это бесплатная функция</h4><p class="text-stone-400 text-sm leading-relaxed">Если кто-то просит деньги за «помощь со сменой региона» — мошенник.</p></div>
+            <div class="rounded-2xl border border-red-500/20 p-8" style="background:rgba(127,29,29,0.08);"><span class="iconify text-red-400 mb-4" data-icon="mdi:download-off-outline" data-width="36"></span><h4 class="font-semibold text-lg mb-2">Скачайте всё перед сменой</h4><p class="text-stone-400 text-sm leading-relaxed">Купленные приложения останутся, но обновления могут быть недоступны.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== РЕКОМЕНДУЕМЫЕ ПРИЛОЖЕНИЯ ==================== -->
+<section id="apps" class="py-32 px-6 rounded-t-[3rem]" style="background:linear-gradient(to bottom,rgba(28,25,23,0.5),transparent);">
+    <div class="max-w-6xl mx-auto">
+        <div class="reveal text-center mb-4">
+            <span class="text-xs font-bold uppercase tracking-[0.3em] text-blue-400 mb-4 block">Клиенты</span>
+            <h2 class="font-serif text-4xl md:text-6xl leading-[0.85] tracking-tighter">Клиенты для подключения</h2>
+        </div>
+        <div class="reveal text-center mb-16"><p class="text-stone-400 text-lg font-light max-w-2xl mx-auto">После смены региона или создания нового Apple ID скачайте любое из этих проверенных приложений из App Store для работы с вашей конфигурацией</p></div>
+
+        <div class="reveal grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="gc p-7 hover:bg-white/5 transition-all hover:scale-[1.02]">
+                <div class="flex items-start justify-between mb-5">
+                    <div class="w-14 h-14 rounded-2xl bg-orange-500/10 flex items-center justify-center"><span class="iconify text-orange-400" data-icon="mdi:rocket-launch-outline" data-width="28"></span></div>
+                    <span class="px-3 py-1 rounded-full bg-orange-500/10 text-orange-400 text-xs font-semibold">Платное</span>
+                </div>
+                <h3 class="font-serif text-2xl tracking-tight mb-1">Shadowrocket</h3>
+                <p class="text-orange-400 text-xs font-semibold mb-3 uppercase tracking-wide">Самое популярное и стабильное</p>
+                <p class="text-stone-400 text-sm leading-relaxed">Золотой стандарт для iOS. Поддерживает любые протоколы (VLESS, Reality, gRPC), гибкая маршрутизация и высокая скорость работы.</p>
+            </div>
+            <div class="gc p-7 hover:bg-white/5 transition-all hover:scale-[1.02]">
+                <div class="flex items-start justify-between mb-5">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center"><span class="iconify text-blue-400" data-icon="mdi:cube-outline" data-width="28"></span></div>
+                    <span class="px-3 py-1 rounded-full bg-green-500/10 text-green-400 text-xs font-semibold">Бесплатное</span>
+                </div>
+                <h3 class="font-serif text-2xl tracking-tight mb-1">V2Box</h3>
+                <p class="text-blue-400 text-xs font-semibold mb-3 uppercase tracking-wide">Рекомендуем для новичков</p>
+                <p class="text-stone-400 text-sm leading-relaxed">Отличный бесплатный клиент с простым интерфейсом. Поддерживает импорт по ссылке-подписке и ручную настройку.</p>
+            </div>
+            <div class="gc p-7 hover:bg-white/5 transition-all hover:scale-[1.02]">
+                <div class="flex items-start justify-between mb-5">
+                    <div class="w-14 h-14 rounded-2xl bg-green-500/10 flex items-center justify-center"><span class="iconify text-green-400" data-icon="mdi:emoticon-happy-outline" data-width="28"></span></div>
+                    <span class="px-3 py-1 rounded-full bg-green-500/10 text-green-400 text-xs font-semibold">Бесплатное</span>
+                </div>
+                <h3 class="font-serif text-2xl tracking-tight mb-1">Happ</h3>
+                <p class="text-green-400 text-xs font-semibold mb-3 uppercase tracking-wide">Легко для новичков</p>
+                <p class="text-stone-400 text-sm leading-relaxed">Удобное и лёгкое приложение, отлично подходит для новичков. Быстро подтягивает все серверы из подписки.</p>
+            </div>
+            <div class="gc p-7 hover:bg-white/5 transition-all hover:scale-[1.02]">
+                <div class="flex items-start justify-between mb-5">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500/10 flex items-center justify-center"><span class="iconify text-purple-400" data-icon="mdi:open-source-initiative" data-width="28"></span></div>
+                    <span class="px-3 py-1 rounded-full bg-green-500/10 text-green-400 text-xs font-semibold">Open Source</span>
+                </div>
+                <h3 class="font-serif text-2xl tracking-tight mb-1">Streisand</h3>
+                <p class="text-purple-400 text-xs font-semibold mb-3 uppercase tracking-wide">Открытый исходный код</p>
+                <p class="text-stone-400 text-sm leading-relaxed">Мощный многофункциональный клиент с открытым кодом и приятным интерфейсом.</p>
+            </div>
+            <div class="gc p-7 hover:bg-white/5 transition-all hover:scale-[1.02]">
+                <div class="flex items-start justify-between mb-5">
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 flex items-center justify-center"><span class="iconify text-cyan-400" data-icon="mdi:tune-variant" data-width="28"></span></div>
+                    <span class="px-3 py-1 rounded-full bg-green-500/10 text-green-400 text-xs font-semibold">Бесплатное</span>
+                </div>
+                <h3 class="font-serif text-2xl tracking-tight mb-1">V2RayTun</h3>
+                <p class="text-cyan-400 text-xs font-semibold mb-3 uppercase tracking-wide">Минимализм и стабильность</p>
+                <p class="text-stone-400 text-sm leading-relaxed">Стабильный клиент с минималистичным дизайном, отлично справляется с обходом фильтрации.</p>
+            </div>
+            <div class="gc p-7 hover:bg-white/5 transition-all hover:scale-[1.02]">
+                <div class="flex items-start justify-between mb-5">
+                    <div class="w-14 h-14 rounded-2xl bg-yellow-500/10 flex items-center justify-center"><span class="iconify text-yellow-400" data-icon="mdi:tunnel-outline" data-width="28"></span></div>
+                    <span class="px-3 py-1 rounded-full bg-green-500/10 text-green-400 text-xs font-semibold">Бесплатное</span>
+                </div>
+                <h3 class="font-serif text-2xl tracking-tight mb-1">NPV Tunnel</h3>
+                <p class="text-yellow-400 text-xs font-semibold mb-3 uppercase tracking-wide">Быстрая настройка</p>
+                <p class="text-stone-400 text-sm leading-relaxed">Альтернативный клиент для быстрой настройки сетевых профилей.</p>
+            </div>
+            <div class="gc p-7 hover:bg-white/5 transition-all hover:scale-[1.02] md:col-span-2 lg:col-span-1">
+                <div class="flex items-start justify-between mb-5">
+                    <div class="w-14 h-14 rounded-2xl bg-pink-500/10 flex items-center justify-center"><span class="iconify text-pink-400" data-icon="mdi:incognito" data-width="28"></span></div>
+                    <span class="px-3 py-1 rounded-full bg-green-500/10 text-green-400 text-xs font-semibold">Бесплатное</span>
+                </div>
+                <h3 class="font-serif text-2xl tracking-tight mb-1">Incy</h3>
+                <p class="text-pink-400 text-xs font-semibold mb-3 uppercase tracking-wide">Современные протоколы</p>
+                <p class="text-stone-400 text-sm leading-relaxed">Современный клиент с поддержкой актуальных протоколов маскировки трафика.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== КАК ПОДКЛЮЧИТЬ VPN НА IPHONE ==================== -->
+<section id="iphone-setup" class="py-32 px-6">
+    <div class="max-w-4xl mx-auto">
+        <div class="reveal text-center mb-4">
+            <span class="text-xs font-bold uppercase tracking-[0.3em] text-blue-400 mb-4 block">Инструкция</span>
+            <h2 class="font-serif text-4xl md:text-6xl leading-[0.85] tracking-tighter">📱 Как подключить VPN на iPhone</h2>
+        </div>
+        <div class="reveal text-center mb-16"><p class="text-stone-400 text-lg font-light max-w-2xl mx-auto">Для стабильной работы мы рекомендуем использовать удобный и проверенный клиент <strong class="text-white">V2Box</strong> из App Store</p></div>
+
+        <div class="reveal space-y-4">
+            <div class="gc p-6 flex gap-5 items-start">
+                <span class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-sm font-bold flex-shrink-0">1</span>
+                <div>
+                    <h4 class="font-semibold text-lg mb-1">Скопируйте ссылку-подписку</h4>
+                    <p class="text-stone-400 text-sm leading-relaxed">Возьмите ссылку-подписку в нашем боте.</p>
+                </div>
+            </div>
+            <div class="gc p-6 flex gap-5 items-start">
+                <span class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-sm font-bold flex-shrink-0">2</span>
+                <div>
+                    <h4 class="font-semibold text-lg mb-1">Откройте вкладку «Конфигурации»</h4>
+                    <p class="text-stone-400 text-sm leading-relaxed">Запустите приложение V2Box на iPhone и перейдите во вкладку «Конфигурации» внизу экрана.</p>
+                </div>
+            </div>
+            <div class="gc p-6 flex gap-5 items-start">
+                <span class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-sm font-bold flex-shrink-0">3</span>
+                <div>
+                    <h4 class="font-semibold text-lg mb-1">Нажмите на значок «+»</h4>
+                    <p class="text-stone-400 text-sm leading-relaxed">Плюсик находится в правом верхнем углу экрана.</p>
+                </div>
+            </div>
+            <div class="gc p-6 flex gap-5 items-start">
+                <span class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-sm font-bold flex-shrink-0">4</span>
+                <div>
+                    <h4 class="font-semibold text-lg mb-1">Выберите «Импортировать из буфера»</h4>
+                    <p class="text-stone-400 text-sm leading-relaxed">В появившемся меню выберите этот пункт — приложение само подхватит скопированную ссылку.</p>
+                </div>
+            </div>
+            <div class="gc p-6 flex gap-5 items-start" style="border:1px solid rgba(52,199,89,0.2);background:rgba(52,199,89,0.05);">
+                <span class="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center text-sm font-bold flex-shrink-0">5</span>
+                <div>
+                    <h4 class="font-semibold text-lg mb-1">Подключитесь</h4>
+                    <p class="text-stone-400 text-sm leading-relaxed">Конфигурация появится в списке. Нажмите на неё, а затем — на большую круглую кнопку питания внизу экрана для подключения.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== МАРШРУТИЗАЦИЯ В V2BOX ==================== -->
+<section id="routing" class="py-32 px-6 rounded-t-[3rem]" style="background:linear-gradient(to bottom,rgba(28,25,23,0.5),transparent);">
+    <div class="max-w-4xl mx-auto">
+        <div class="reveal text-center mb-4">
+            <span class="text-xs font-bold uppercase tracking-[0.3em] text-blue-400 mb-4 block">Тонкая настройка</span>
+            <h2 class="font-serif text-4xl md:text-6xl leading-[0.85] tracking-tighter">🌐 Правила маршрутизации</h2>
+        </div>
+        <div class="reveal text-center mb-16"><p class="text-stone-400 text-lg font-light max-w-2xl mx-auto">Чтобы сайты РФ открывались напрямую в обход VPN — настройте правила маршрутизации в V2Box, как на скриншоте</p></div>
+
+        <div class="reveal space-y-4 mb-10">
+            <div class="gc p-6 flex gap-5 items-start">
+                <span class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-sm font-bold flex-shrink-0">1</span>
+                <div>
+                    <h4 class="font-semibold text-lg mb-1">Откройте «Настройки» → «Маршрутизация»</h4>
+                    <p class="text-stone-400 text-sm leading-relaxed">Перейдите во вкладку «Настройки» внизу приложения и выберите пункт «Маршрутизация».</p>
+                </div>
+            </div>
+            <div class="gc p-6 flex gap-5 items-start">
+                <span class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-sm font-bold flex-shrink-0">2</span>
+                <div>
+                    <h4 class="font-semibold text-lg mb-1">Убедитесь, что ключевые правила активны</h4>
+                    <p class="text-stone-400 text-sm leading-relaxed mb-4">Проверьте, что зелёные ползунки включены у следующих правил:</p>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-white/5">
+                            <span class="iconify text-green-400 flex-shrink-0 mt-0.5" data-icon="mdi:check-circle" data-width="20"></span>
+                            <div><span class="font-semibold text-sm">Bypass Russia domains</span> <span class="text-stone-500 text-xs">(geosite:category-ru)</span><p class="text-stone-400 text-sm leading-relaxed mt-1">Отправляет все российские сайты напрямую в обход VPN (direct).</p></div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-white/5">
+                            <span class="iconify text-green-400 flex-shrink-0 mt-0.5" data-icon="mdi:check-circle" data-width="20"></span>
+                            <div><span class="font-semibold text-sm">Bypass Russia IP</span> <span class="text-stone-500 text-xs">(geoip:ru)</span><p class="text-stone-400 text-sm leading-relaxed mt-1">Направляет трафик на российские IP-адреса напрямую, что ускоряет загрузку и защищает соединение.</p></div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-white/5">
+                            <span class="iconify text-green-400 flex-shrink-0 mt-0.5" data-icon="mdi:check-circle" data-width="20"></span>
+                            <div><span class="font-semibold text-sm">Direct LAN IP / Domains</span><p class="text-stone-400 text-sm leading-relaxed mt-1">Пускает локальные устройства сети (принтеры, роутер) напрямую.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reveal gc p-8" style="border:1px solid rgba(0,122,255,0.2);background:rgba(0,122,255,0.05);">
+            <div class="flex items-center gap-2 text-blue-400 text-sm font-semibold mb-3"><span class="iconify" data-icon="mdi:lightbulb-outline" data-width="18"></span> Зачем это нужно?</div>
+            <p class="text-stone-400 text-sm leading-relaxed">Благодаря этим правилам ваш трафик разделяется автоматически: зарубежные сайты идут через защищённый сервер, а российские открываются напрямую с вашего реального IP. Это избавляет от капч, проблем с авторизацией в банках и снижает нагрузку на VPN-сервер.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-32 px-6">
+    <div class="max-w-3xl mx-auto">
+        <div class="reveal text-center mb-16">
+            <span class="text-xs font-bold uppercase tracking-[0.3em] text-blue-400 mb-4 block">Вопросы</span>
+            <h2 class="font-serif text-4xl md:text-6xl leading-[0.85] tracking-tighter">FAQ</h2>
+        </div>
+        <div class="space-y-3">
+            <div class="reveal faq-item gc overflow-hidden"><button class="w-full p-6 text-left flex items-center justify-between" onclick="toggleFaq(this)"><span class="font-semibold pr-4">Какой способ лучше?</span><span class="iconify text-stone-500 flex-shrink-0 transition-transform duration-300" data-icon="mdi:plus" data-width="22"></span></button><div class="faq-answer hidden px-6 pb-6"><p class="text-stone-400 text-sm leading-relaxed">Нет покупок и подписок — смена региона. Есть что терять — новый Apple ID. Это безопаснее и не ограничено 90 днями.</p></div></div>
+            <div class="reveal faq-item gc overflow-hidden"><button class="w-full p-6 text-left flex items-center justify-between" onclick="toggleFaq(this)"><span class="font-semibold pr-4">Можно ли иметь 2 Apple ID на одном iPhone?</span><span class="iconify text-stone-500 flex-shrink-0 transition-transform duration-300" data-icon="mdi:plus" data-width="22"></span></button><div class="faq-answer hidden px-6 pb-6"><p class="text-stone-400 text-sm leading-relaxed">Да! Один для iCloud (основной), другой для App Store. Переключение: App Store → аватар → выйти → войти. 10 секунд.</p></div></div>
+            <div class="reveal faq-item gc overflow-hidden"><button class="w-full p-6 text-left flex items-center justify-between" onclick="toggleFaq(this)"><span class="font-semibold pr-4">Потеряю ли я данные при новом Apple ID?</span><span class="iconify text-stone-500 flex-shrink-0 transition-transform duration-300" data-icon="mdi:plus" data-width="22"></span></button><div class="faq-answer hidden px-6 pb-6"><p class="text-stone-400 text-sm leading-relaxed">Нет. Вы переключаете только App Store. iCloud, сообщения, контакты, фото — на основном Apple ID.</p></div></div>
+            <div class="reveal faq-item gc overflow-hidden"><button class="w-full p-6 text-left flex items-center justify-between" onclick="toggleFaq(this)"><span class="font-semibold pr-4">Нужна ли банковская карта?</span><span class="iconify text-stone-500 flex-shrink-0 transition-transform duration-300" data-icon="mdi:plus" data-width="22"></span></button><div class="faq-answer hidden px-6 pb-6"><p class="text-stone-400 text-sm leading-relaxed">Нет. «Нет» в способе оплаты — достаточно для бесплатных приложений. Для покупок — подарочные карты.</p></div></div>
+            <div class="reveal faq-item gc overflow-hidden"><button class="w-full p-6 text-left flex items-center justify-between" onclick="toggleFaq(this)"><span class="font-semibold pr-4">Почему через «Медиа и покупки», а не напрямую?</span><span class="iconify text-stone-500 flex-shrink-0 transition-transform duration-300" data-icon="mdi:plus" data-width="22"></span></button><div class="faq-answer hidden px-6 pb-6"><p class="text-stone-400 text-sm leading-relaxed">На iOS 26 пункт «Страна/регион» в профиле Apple ID управляет языком и форматом дат. Для смены региона App Store нужно идти через «Медиа и покупки» → «Страна/регион». Это ключевой момент!</p></div></div>
+            <div class="reveal faq-item gc overflow-hidden"><button class="w-full p-6 text-left flex items-center justify-between" onclick="toggleFaq(this)"><span class="font-semibold pr-4">Работает ли на iPad и Mac?</span><span class="iconify text-stone-500 flex-shrink-0 transition-transform duration-300" data-icon="mdi:plus" data-width="22"></span></button><div class="faq-answer hidden px-6 pb-6"><p class="text-stone-400 text-sm leading-relaxed">Да. iPad: Настройки → профиль → Медиа и покупки → Страна/регион. Mac: Системные настройки → профиль → Медиа и покупки → Страна/регион.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Telegram CTA -->
+<section class="py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+        <div class="reveal rounded-3xl overflow-hidden relative" style="background:linear-gradient(135deg,#1a3a5c,#0d2137,#1a1a2e);">
+            <div class="absolute inset-0 opacity-10">
+                <div style="position:absolute;top:-50px;right:-50px;width:300px;height:300px;background:radial-gradient(circle,#2AABEE,transparent 70%);"></div>
+                <div style="position:absolute;bottom:-50px;left:-50px;width:250px;height:250px;background:radial-gradient(circle,#229ED9,transparent 70%);"></div>
+            </div>
+            <div class="relative z-10 p-10 md:p-16 flex flex-col md:flex-row items-center gap-10">
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-14 h-14 rounded-2xl tgb flex items-center justify-center"><span class="iconify text-white" data-icon="mdi:send" data-width="28"></span></div>
+                        <div><div class="font-bold text-lg">DjokerDPR</div><div class="text-stone-400 text-sm">Proxy Service & Guides</div></div>
+                    </div>
+                    <h3 class="font-serif text-2xl md:text-3xl tracking-tight mb-4">Защищённые соединения и конфигурации серверов</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed mb-6">ТГ-бот для настройки персональных защищённых сетевых соединений и управления конфигурациями удалённых серверов. Канал с гайдами, новостями и поддержкой.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://t.me/DjokerDPRProxyService" target="_blank" class="tgb px-6 py-3 text-white text-sm font-semibold rounded-full flex items-center gap-2"><span class="iconify" data-icon="mdi:send" data-width="16"></span> Открыть канал</a>
+                        <button onclick="showToast('Ссылка на бота скопирована!')" class="px-6 py-3 border border-white/20 hover:border-white/40 text-white text-sm font-semibold rounded-full flex items-center gap-2 transition-all hover:scale-105"><span class="iconify" data-icon="mdi:robot-outline" data-width="16"></span> ТГ-бот</button>
+                    </div>
+                </div>
+                <div class="flex-shrink-0"><div class="w-40 h-40 rounded-3xl tgb flex items-center justify-center" style="border-radius:30px;"><span class="iconify text-white" data-icon="mdi:send" data-width="72" style="opacity:0.9;"></span></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Author -->
+<section class="py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+        <div class="reveal gc p-10 md:p-14 flex flex-col md:flex-row items-center gap-8">
+            <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0 shadow-xl"><span class="iconify text-white" data-icon="mdi:account-circle" data-width="56"></span></div>
+            <div class="text-center md:text-left">
+                <div class="text-xs font-bold uppercase tracking-[0.3em] text-blue-400 mb-2">Автор гайда</div>
+                <h3 class="font-serif text-3xl tracking-tight mb-2">DjokerDPR</h3>
+                <p class="text-stone-400 text-sm leading-relaxed mb-4">Гайды по Apple-экосистеме со скриншотами с iPhone на iOS 26. Инструменты для настройки защищённых соединений и управления серверами.</p>
+                <div class="flex items-center gap-3 justify-center md:justify-start">
+                    <a href="https://t.me/DjokerDPRProxyService" target="_blank" class="tgb w-11 h-11 rounded-xl flex items-center justify-center"><span class="iconify text-white" data-icon="mdi:send" data-width="18"></span></a>
+                    <a href="#" onclick="showToast('YouTube скоро!');return false;" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-red-600 flex items-center justify-center transition-colors"><span class="iconify" data-icon="mdi:youtube" data-width="18"></span></a>
+                    <a href="#" onclick="showToast('Instagram скоро!');return false;" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-pink-600 flex items-center justify-center transition-colors"><span class="iconify" data-icon="mdi:instagram" data-width="18"></span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-16 px-6 border-t border-white/5">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center"><span class="iconify text-white" data-icon="mdi:apple" data-width="16"></span></div>
+            <div><span class="text-sm text-stone-500">© 2025 DjokerDPR</span><span class="text-stone-700 text-xs block -mt-0.5">iOS 26 Guides</span></div>
+        </div>
+        <a href="https://t.me/DjokerDPRProxyService" target="_blank" class="text-stone-500 hover:text-blue-400 text-sm transition-colors flex items-center gap-2"><span class="iconify" data-icon="mdi:send" data-width="16"></span> t.me/DjokerDPRProxyService</a>
+        <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors"><span class="iconify text-stone-400" data-icon="mdi:arrow-up" data-width="18"></span></button>
+    </div>
+</footer>
+
+<script>
+    const ro = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('active'); }), { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+    function toggleFaq(b) {
+        const i = b.closest('.faq-item'), a = i.querySelector('.faq-answer'), ic = b.querySelector('.iconify'), o = !a.classList.contains('hidden');
+        document.querySelectorAll('.faq-answer').forEach(x => x.classList.add('hidden'));
+        document.querySelectorAll('.faq-item .iconify').forEach(x => { x.setAttribute('data-icon','mdi:plus'); x.style.transform='rotate(0deg)'; });
+        if(!o) { a.classList.remove('hidden'); ic.setAttribute('data-icon','mdi:minus'); ic.style.transform='rotate(180deg)'; }
+    }
+    function showToast(t) { const e=document.getElementById('toast'); document.getElementById('toast-text').textContent=t; e.classList.add('show'); setTimeout(()=>e.classList.remove('show'),2500); }
+    const n=document.querySelector('nav'); window.addEventListener('scroll',()=>{ n.style.background=window.scrollY>100?'rgba(12,10,9,0.95)':'rgba(12,10,9,0.8)'; });
+</script>
+</body>
+</html>
